@@ -55,12 +55,14 @@ npm run build    # outputs to dist/
 npm run preview  # preview the production build locally
 ```
 
-## Deploying for free
+## Deploying
 
-**Vercel** or **Netlify** are the easiest for a Vite app (both auto-detect
-the build command `npm run build` and output dir `dist`) — connect your
-GitHub repo and it deploys on every push, no config needed.
+The site is hosted on GitHub Pages:
+https://suhjeepark2010-alt.github.io/portfolio/
 
-GitHub Pages works too but needs the `base` option set in `vite.config.js`
-to your repo name, plus a GitHub Action to build and publish `dist/` — ask
-if you want this wired up.
+```bash
+npm run deploy   # builds and publishes dist/ to the gh-pages branch
+```
+
+Changes go live a minute or two later. This needs the GitHub CLI (`gh`),
+logged in. Committing to `main` saves the code but does not update the site.
