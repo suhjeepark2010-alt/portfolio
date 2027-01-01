@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  /* 문 (Mun): light / "Pen" side */
+  --color-mun: #fbfbf9;
+  --color-mun-ink: #1f2024;
+  --color-mun-ink-soft: #5b5c62;
+
+  /* 무 (Mu): dark / "Sword" side */
+  --color-mu: #1f2024;
+  --color-mu-ink: #fbfbf9;
+  --color-mu-ink-soft: #c4c5cb;
+
+  /* Épée-guard yellow: accent only, never as text on white */
+  --color-guard: #ffd84d;
+
+  --font-heading: "Bricolage Grotesque", "Pretendard", sans-serif;
+  --font-kr: "Noto Serif KR", serif;
+  --font-body: "Pretendard", "Bricolage Grotesque", sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Where the cover divides. The cover and the nav bar above it both read this,
+   so they widen together when one half is hovered. */
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+/* Keep element defaults inside the base layer. Outside a layer they would
+   override every Tailwind margin utility. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+    transition: --split 500ms var(--ease-out);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--color-mun);
+    color: var(--color-mun-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-guard);
+    color: var(--color-mun-ink);
+  }
+}
+
+@layer components {
+  .kr {
+    font-family: var(--font-kr);
+  }
+
+  /* 2px dividing lines between list items */
+  .rule-row + .rule-row {
+    border-top: 2px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  .text-link {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 160ms var(--ease-out);
+  }
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* ---------- Cover: 문/무 split ---------- */
+
+  .cover-split {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    min-height: 100svh;
+  }
+
+  .cover-half {
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-half:focus-visible {
+    outline-offset: -8px;
+  }
+
+  .cover-drawing {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: min(56vw, 264px);
+  }
+
+  .nav-split {
+    background: var(--color-mun);
+  }
+}
+
+@media (min-width: 768px) {
+  .cover-split {
+    grid-template-rows: none;
+    grid-template-columns: var(--split) 1fr;
+  }
+
+  /* Sized from the viewport, not the half, so it holds still while the split moves */
+  .cover-drawing {
+    right: 40px;
+    bottom: 12svh;
+    width: min(38vw, 56svh);
+  }
+
+  .nav-split {
+    background: linear-gradient(
+      to right,
+      var(--color-mun) var(--split),
+      var(--color-mu) var(--split)
+    );
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  html:has(.cover-half.pen:hover) {
+    --split: 60%;
+  }
+  html:has(.cover-half.sword:hover) {
+    --split: 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
